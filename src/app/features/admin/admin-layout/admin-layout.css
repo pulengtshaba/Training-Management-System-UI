@@ -1,0 +1,17 @@
+.admin-layout {
+  min-height: 100vh;
+
+  display: flex;
+
+  background: #f3f4f6;
+}
+
+.main-area {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.page-content {
+  padding: 30px;
+}

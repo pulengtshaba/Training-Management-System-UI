@@ -1,0 +1,373 @@
+<div class="users-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>User Management</h1>
+
+      <p>
+        Manage administrators, instructors
+        and students.
+      </p>
+    </div>
+
+    <button
+      class="primary-button"
+      type="button"
+      (click)="openAddUser()"
+    >
+      + Add User
+    </button>
+
+  </div>
+
+
+  <!-- Search -->
+
+  <div class="toolbar">
+
+    <input
+      class="search-input"
+      type="search"
+      placeholder="Search users..."
+      [(ngModel)]="searchTerm"
+    >
+
+    <span class="user-count">
+      {{ filteredUsers.length }}
+      user(s)
+    </span>
+
+  </div>
+
+
+  <!-- Table -->
+
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        @for (
+          user of filteredUsers;
+          track user.id
+        ) {
+
+          <tr>
+
+            <td>
+
+              <div class="user-cell">
+
+                <div class="avatar">
+                  {{ user.firstName.charAt(0) }}
+                  {{ user.lastName.charAt(0) }}
+                </div>
+
+                <div>
+                  <strong>
+                    {{ user.firstName }}
+                    {{ user.lastName }}
+                  </strong>
+
+                  <span>
+                    ID: {{ user.id }}
+                  </span>
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <td>
+              {{ user.email }}
+            </td>
+
+
+            <td>
+
+              <span
+                class="role-badge"
+              >
+                {{ user.role }}
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <span
+                class="status-badge"
+                [class.active]="
+                  user.status === 'Active'
+                "
+                [class.inactive]="
+                  user.status === 'Inactive'
+                "
+              >
+                {{ user.status }}
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <div class="actions">
+
+                <button
+                  type="button"
+                  class="edit-button"
+                  (click)="editUser(user)"
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="deleteUser(user)"
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        }
+        @empty {
+
+          <tr>
+
+            <td
+              colspan="5"
+              class="empty-state"
+            >
+              No users found.
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- Add/Edit Form -->
+
+  @if (showUserForm) {
+
+    <div
+      class="modal-backdrop"
+      (click)="closeForm()"
+    >
+
+      <div
+        class="user-modal"
+        (click)="$event.stopPropagation()"
+      >
+
+        <div class="modal-header">
+
+          <h2>
+            @if (editingUserId !== null) {
+              Edit User
+            }
+            @else {
+              Add User
+            }
+          </h2>
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeForm()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <form
+          #form="ngForm"
+          (ngSubmit)="saveUser()"
+        >
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="firstName">
+                First Name
+              </label>
+
+              <input
+                id="firstName"
+                name="firstName"
+                type="text"
+                required
+                [(ngModel)]="
+                  userForm.firstName
+                "
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="lastName">
+                Last Name
+              </label>
+
+              <input
+                id="lastName"
+                name="lastName"
+                type="text"
+                required
+                [(ngModel)]="
+                  userForm.lastName
+                "
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="email">
+              Email
+            </label>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              email
+              [(ngModel)]="
+                userForm.email
+              "
+            >
+
+          </div>
+
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="role">
+                Role
+              </label>
+
+              <select
+                id="role"
+                name="role"
+                [(ngModel)]="
+                  userForm.role
+                "
+              >
+                <option value="Admin">
+                  Admin
+                </option>
+
+                <option value="Instructor">
+                  Instructor
+                </option>
+
+                <option value="Student">
+                  Student
+                </option>
+              </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="status">
+                Status
+              </label>
+
+              <select
+                id="status"
+                name="status"
+                [(ngModel)]="
+                  userForm.status
+                "
+              >
+                <option value="Active">
+                  Active
+                </option>
+
+                <option value="Inactive">
+                  Inactive
+                </option>
+              </select>
+
+            </div>
+
+          </div>
+
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="closeForm()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="primary-button"
+              [disabled]="form.invalid"
+            >
+              @if (editingUserId !== null) {
+                Save Changes
+              }
+              @else {
+                Create User
+              }
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

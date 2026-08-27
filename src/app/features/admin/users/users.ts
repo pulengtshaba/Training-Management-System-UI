@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import {
@@ -6,6 +6,8 @@ import {
   UserRole,
   UserStatus
 } from './admin-user.model';
+
+import { UserService } from './user';
 
 @Component({
   selector: 'app-users',
@@ -17,75 +19,30 @@ import {
 })
 export class Users {
 
-  searchTerm = '';
+  private readonly userService =
+    inject(UserService);
+
+  searchTerm = signal('');
 
   showUserForm = false;
 
   editingUserId: number | null = null;
 
+  readonly filteredUsers = computed(() => {
 
-  users: AdminUser[] = [
-
-    {
-      id: 1,
-      firstName: 'John',
-      lastName: 'Smith',
-      email: 'john.smith@example.com',
-      role: 'Student',
-      status: 'Active'
-    },
-
-    {
-      id: 2,
-      firstName: 'Sarah',
-      lastName: 'Johnson',
-      email: 'sarah.johnson@example.com',
-      role: 'Instructor',
-      status: 'Active'
-    },
-
-    {
-      id: 3,
-      firstName: 'Michael',
-      lastName: 'Brown',
-      email: 'michael.brown@example.com',
-      role: 'Student',
-      status: 'Inactive'
-    },
-
-    {
-      id: 4,
-      firstName: 'Emily',
-      lastName: 'Davis',
-      email: 'emily.davis@example.com',
-      role: 'Admin',
-      status: 'Active'
-    }
-
-  ];
-
-
-  userForm = {
-    firstName: '',
-    lastName: '',
-    email: '',
-    role: 'Student' as UserRole,
-    status: 'Active' as UserStatus
-  };
-
-
-  get filteredUsers(): AdminUser[] {
+    const users =
+      this.userService.users();
 
     const search =
-      this.searchTerm
+      this.searchTerm()
         .trim()
         .toLowerCase();
 
     if (!search) {
-      return this.users;
+      return users;
     }
 
-    return this.users.filter(user => {
+    return users.filter(user => {
 
       const fullName =
         `${user.firstName} ${user.lastName}`
@@ -105,8 +62,16 @@ export class Users {
       );
 
     });
+  });
 
-  }
+
+  userForm = {
+    firstName: '',
+    lastName: '',
+    email: '',
+    role: 'Student' as UserRole,
+    status: 'Active' as UserStatus
+  };
 
 
   openAddUser(): void {
@@ -116,7 +81,6 @@ export class Users {
     this.resetForm();
 
     this.showUserForm = true;
-
   }
 
 
@@ -133,7 +97,6 @@ export class Users {
     };
 
     this.showUserForm = true;
-
   }
 
 
@@ -147,64 +110,34 @@ export class Users {
       return;
     }
 
-
     if (this.editingUserId !== null) {
 
-      const user =
-        this.users.find(
-          user =>
-            user.id === this.editingUserId
-        );
+      const updatedUser: AdminUser = {
+        id: this.editingUserId,
+        firstName: this.userForm.firstName,
+        lastName: this.userForm.lastName,
+        email: this.userForm.email,
+        role: this.userForm.role,
+        status: this.userForm.status
+      };
 
-      if (user) {
-
-        user.firstName =
-          this.userForm.firstName;
-
-        user.lastName =
-          this.userForm.lastName;
-
-        user.email =
-          this.userForm.email;
-
-        user.role =
-          this.userForm.role;
-
-        user.status =
-          this.userForm.status;
-
-      }
+      this.userService.updateUser(
+        updatedUser
+      );
 
     } else {
 
-      const newUser: AdminUser = {
-
-        id: this.getNextId(),
-
-        firstName:
-          this.userForm.firstName,
-
-        lastName:
-          this.userForm.lastName,
-
-        email:
-          this.userForm.email,
-
-        role:
-          this.userForm.role,
-
-        status:
-          this.userForm.status
-
-      };
-
-      this.users.push(newUser);
+      this.userService.addUser({
+        firstName: this.userForm.firstName,
+        lastName: this.userForm.lastName,
+        email: this.userForm.email,
+        role: this.userForm.role,
+        status: this.userForm.status
+      });
 
     }
 
-
     this.closeForm();
-
   }
 
 
@@ -219,12 +152,9 @@ export class Users {
       return;
     }
 
-    this.users =
-      this.users.filter(
-        existingUser =>
-          existingUser.id !== user.id
-      );
-
+    this.userService.deleteUser(
+      user.id
+    );
   }
 
 
@@ -235,7 +165,6 @@ export class Users {
     this.editingUserId = null;
 
     this.resetForm();
-
   }
 
 
@@ -248,20 +177,5 @@ export class Users {
       role: 'Student',
       status: 'Active'
     };
-
   }
-
-
-  private getNextId(): number {
-
-    if (this.users.length === 0) {
-      return 1;
-    }
-
-    return Math.max(
-      ...this.users.map(user => user.id)
-    ) + 1;
-
-  }
-
 }

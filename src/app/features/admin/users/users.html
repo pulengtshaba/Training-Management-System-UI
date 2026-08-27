@@ -27,14 +27,15 @@
   <div class="toolbar">
 
     <input
-      class="search-input"
-      type="search"
-      placeholder="Search users..."
-      [(ngModel)]="searchTerm"
+        class="search-input"
+        type="search"
+        placeholder="Search users..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
     >
 
     <span class="user-count">
-      {{ filteredUsers.length }}
+      {{ filteredUsers().length }}
       user(s)
     </span>
 
@@ -63,7 +64,7 @@
       <tbody>
 
         @for (
-          user of filteredUsers;
+          user of filteredUsers();
           track user.id
         ) {
 

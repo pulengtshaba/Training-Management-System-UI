@@ -16,6 +16,12 @@ import {
   CourseService
 } from './course';
 
+import {
+
+  ActivityService
+
+} from '../dashboard/activity';
+
 @Component({
   selector: 'app-courses',
   imports: [
@@ -28,6 +34,10 @@ export class Courses {
 
   private readonly courseService =
     inject(CourseService);
+
+  private readonly activityService =
+
+  inject(ActivityService);
 
   searchTerm = signal('');
 
@@ -162,6 +172,11 @@ export class Courses {
           this.courseForm.students
       });
 
+      this.activityService.addActivity(
+  'Course',
+  'Course created',
+  `${this.courseForm.title} was created.`
+);
     }
 
     this.closeForm();

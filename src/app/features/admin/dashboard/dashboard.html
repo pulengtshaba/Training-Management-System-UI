@@ -95,118 +95,172 @@
 
   <div class="activity-card">
 
-    <div class="card-header">
+  <div class="card-header">
 
-      <h2>
-        Recent Activity
-      </h2>
+    <h2>
+      Recent Activity
+    </h2>
 
-      <button type="button">
-        View All
-      </button>
-
-    </div>
-
-
-    <div class="activity-item">
-
-      <div class="activity-icon">
-        ✓
-      </div>
-
-      <div>
-
-        <strong>
-          New student registered
-        </strong>
-
-        <p>
-          A new student account was created.
-        </p>
-
-        <span>
-          10 minutes ago
-        </span>
-
-      </div>
-
-    </div>
-
-
-    <div class="activity-item">
-
-      <div class="activity-icon">
-        ✓
-      </div>
-
-      <div>
-
-        <strong>
-          Course updated
-        </strong>
-
-        <p>
-          Introduction to Angular was updated.
-        </p>
-
-        <span>
-          1 hour ago
-        </span>
-
-      </div>
-
-    </div>
-
-
-    <div class="activity-item">
-
-      <div class="activity-icon">
-        ✓
-      </div>
-
-      <div>
-
-        <strong>
-          New instructor added
-        </strong>
-
-        <p>
-          An instructor account was created.
-        </p>
-
-        <span>
-          3 hours ago
-        </span>
-
-      </div>
-
-    </div>
+    <span class="activity-count">
+      {{ activities().length }}
+      activities
+    </span>
 
   </div>
+
+
+  <div class="activity-list">
+
+    @for (
+      activity of activities();
+      track activity.id
+    ) {
+
+      <div class="activity-item">
+
+        <div class="activity-icon">
+
+          {{
+            getActivityIcon(
+              activity.type
+            )
+          }}
+
+        </div>
+
+
+        <div class="activity-content">
+
+          <strong>
+            {{ activity.title }}
+          </strong>
+
+          <p>
+            {{ activity.description }}
+          </p>
+
+          <span>
+            {{
+              getRelativeTime(
+                activity.createdAt
+              )
+            }}
+          </span>
+
+        </div>
+
+      </div>
+
+    }
+    @empty {
+
+      <div class="empty-activity">
+
+        No recent activity.
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
 
 
   <div class="quick-actions">
 
-    <h2>
-      Quick Actions
-    </h2>
+  <h2>
+    Quick Actions
+  </h2>
 
-    <button type="button">
-      + Add User
-    </button>
 
-    <button type="button">
-      + Add Course
-    </button>
+  <button
+    type="button"
+    (click)="goToUsers()"
+  >
 
-    <button type="button">
-      + Add Student
-    </button>
+    <span class="quick-icon">
+      👤
+    </span>
 
-    <button type="button">
-      View Reports
-    </button>
+    <span>
+      <strong>
+        Add User
+      </strong>
 
-  </div>
+      <small>
+        Manage LMS users
+      </small>
+    </span>
+
+  </button>
+
+
+  <button
+    type="button"
+    (click)="goToCourses()"
+  >
+
+    <span class="quick-icon">
+      📚
+    </span>
+
+    <span>
+      <strong>
+        Add Course
+      </strong>
+
+      <small>
+        Manage courses
+      </small>
+    </span>
+
+  </button>
+
+
+  <button
+    type="button"
+    (click)="goToStudents()"
+  >
+
+    <span class="quick-icon">
+      🎓
+    </span>
+
+    <span>
+      <strong>
+        Add Student
+      </strong>
+
+      <small>
+        Manage students
+      </small>
+    </span>
+
+  </button>
+
+
+  <button
+    type="button"
+    (click)="goToReports()"
+  >
+
+    <span class="quick-icon">
+      📊
+    </span>
+
+    <span>
+      <strong>
+        View Reports
+      </strong>
+
+      <small>
+        LMS analytics
+      </small>
+    </span>
+
+  </button>
+
+</div>
 
 </section>

@@ -1,5 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import {
+  ActivityService
+} from '../dashboard/activity';
 
 import {
   AdminUser,
@@ -21,6 +24,8 @@ export class Users {
 
   private readonly userService =
     inject(UserService);
+
+  private readonly activityService = inject(ActivityService);
 
   searchTerm = signal('');
 
@@ -125,6 +130,12 @@ export class Users {
         updatedUser
       );
 
+      this.activityService.addActivity(
+  'User',
+  'User updated',
+  `${updatedUser.firstName} ${updatedUser.lastName} was updated.`
+);
+
     } else {
 
       this.userService.addUser({
@@ -135,6 +146,11 @@ export class Users {
         status: this.userForm.status
       });
 
+      this.activityService.addActivity(
+  'User',
+  'New user created',
+  `${this.userForm.firstName} ${this.userForm.lastName} was added.`
+);
     }
 
     this.closeForm();
@@ -155,6 +171,12 @@ export class Users {
     this.userService.deleteUser(
       user.id
     );
+
+    this.activityService.addActivity(
+  'User',
+  'User deleted',
+  `${user.firstName} ${user.lastName} was removed.`
+);
   }
 
 

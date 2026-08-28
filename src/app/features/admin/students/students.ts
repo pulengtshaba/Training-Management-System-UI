@@ -16,6 +16,12 @@ import { StudentService } from './student';
 
 import { CourseService } from '../courses/course';
 
+import {
+
+  ActivityService
+
+} from '../dashboard/activity';
+
 @Component({
   selector: 'app-students',
   imports: [
@@ -28,6 +34,10 @@ export class Students {
 
   private readonly studentService =
     inject(StudentService);
+
+  private readonly activityService =
+
+  inject(ActivityService);
 
   private readonly courseService =
     inject(CourseService);
@@ -176,6 +186,12 @@ export class Students {
         enrolledCourseIds:
           [...this.studentForm.enrolledCourseIds]
       });
+
+      this.activityService.addActivity(
+  'Student',
+  'Student registered',
+  `${this.studentForm.firstName} ${this.studentForm.lastName} was registered.`
+);
 
     }
 

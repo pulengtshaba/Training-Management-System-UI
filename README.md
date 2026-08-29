@@ -136,7 +136,7 @@ The exact structure may evolve as the application grows.
 
 ## API Integration
 
-The frontend is structured with the assumption that LMS functionality is provided through a backend REST API.
+The frontend is structured with the assumption that LMS functionality is provided through a backend REST API(Training Management Solution repo).
 
 Example endpoints include:
 

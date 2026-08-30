@@ -283,7 +283,14 @@ Potential next steps include:
 
 🎥 **Demo:** https://github.com/pulengtshaba/Training-Management-System-UI/tree/main/demos
 
+![LMS login](./demos/login.png)
+![LMS register](./demos/register.png)
 ![LMS Dashboard](./demos/dashboard.png)
+![LMS users](./demos/users.png)
+![LMS Dashboard](./demos/students.png)
+![LMS Dashboard](./demos/courses.png)
+![LMS Dashboard](./demos/report.png)
+![LMS Dashboard](./demos/settings.png)
 
 ## Repository
 

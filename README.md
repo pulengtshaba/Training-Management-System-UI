@@ -283,6 +283,8 @@ Potential next steps include:
 
 🎥 **Demo:** https://github.com/pulengtshaba/Training-Management-System-UI/tree/main/demos
 
+![LMS Dashboard](https://drive.google.com/file/d/1d9HLmNQd9v54LbWl-zV7c_RO7EZf1ot6/view?usp=sharing)
+
 ## Repository
 
 Source code is available in this repository.

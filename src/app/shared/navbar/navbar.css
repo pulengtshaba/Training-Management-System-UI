@@ -1,0 +1,70 @@
+.navbar {
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+
+  background: white;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar h2 {
+  margin: 0;
+
+  font-size: 20px;
+
+  color: #111827;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+}
+
+.notification-button {
+  border: none;
+  background: transparent;
+
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #2563eb;
+  color: white;
+
+  border-radius: 50%;
+
+  font-weight: bold;
+}
+
+.admin-profile div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-profile span {
+  font-size: 12px;
+  color: #6b7280;
+}

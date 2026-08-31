@@ -1,0 +1,129 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="brand">
+      <h1>LMS</h1>
+      <p>Learning Management System</p>
+    </div>
+
+    <h2>Welcome Back</h2>
+
+    <p class="subtitle">
+      Sign in to access your account.
+    </p>
+
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="login()"
+    >
+
+      <div class="form-group">
+
+        <label for="email">
+          Email Address
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="admin@example.com"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            loginForm.get('email')?.touched &&
+            loginForm.get('email')?.invalid
+          "
+        >
+
+          <span
+            *ngIf="loginForm.get('email')?.errors?.['required']"
+          >
+            Email is required.
+          </span>
+
+          <span
+            *ngIf="loginForm.get('email')?.errors?.['email']"
+          >
+            Please enter a valid email address.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="password">
+          Password
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            loginForm.get('password')?.touched &&
+            loginForm.get('password')?.invalid
+          "
+        >
+
+          <span
+            *ngIf="
+              loginForm.get('password')?.errors?.['required']
+            "
+          >
+            Password is required.
+          </span>
+
+          <span
+            *ngIf="
+              loginForm.get('password')?.errors?.['minlength']
+            "
+          >
+            Password must contain at least 6 characters.
+          </span>
+
+        </div>
+
+      </div>
+
+      <div
+        class="login-error"
+        *ngIf="loginError"
+    >
+        {{ loginError }}
+    </div>
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid"
+      >
+        Sign In
+      </button>
+
+    </form>
+
+
+    <p class="register-link">
+
+      Don't have an account?
+
+      <a routerLink="/register">
+        Create Account
+      </a>
+
+    </p>
+
+  </div>
+
+</div>

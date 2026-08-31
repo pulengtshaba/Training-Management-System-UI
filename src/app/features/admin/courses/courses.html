@@ -1,0 +1,359 @@
+<div class="courses-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>
+        Course Management
+      </h1>
+
+      <p>
+        Create and manage LMS courses.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="primary-button"
+      (click)="openAddCourse()"
+    >
+      + Add Course
+    </button>
+
+  </div>
+
+
+  <div class="toolbar">
+
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search courses..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="
+        searchTerm.set($event)
+      "
+    >
+
+    <span class="course-count">
+      {{ filteredCourses().length }}
+      course(s)
+    </span>
+
+  </div>
+
+
+  <div class="course-grid">
+
+    @for (
+      course of filteredCourses();
+      track course.id
+    ) {
+
+      <article class="course-card">
+
+        <div class="course-card-header">
+
+          <span
+            class="status-badge"
+            [class.published]="
+              course.status === 'Published'
+            "
+            [class.draft]="
+              course.status === 'Draft'
+            "
+            [class.archived]="
+              course.status === 'Archived'
+            "
+          >
+            {{ course.status }}
+          </span>
+
+          <span class="course-code">
+            {{ course.code }}
+          </span>
+
+        </div>
+
+
+        <h2>
+          {{ course.title }}
+        </h2>
+
+
+        <div class="course-details">
+
+          <p>
+            <strong>
+              Instructor:
+            </strong>
+
+            {{ course.instructor }}
+          </p>
+
+          <p>
+            <strong>
+              Category:
+            </strong>
+
+            {{ course.category }}
+          </p>
+
+          <p>
+            <strong>
+              Students:
+            </strong>
+
+            {{ course.students }}
+          </p>
+
+        </div>
+
+
+        <div class="card-actions">
+
+          <button
+            type="button"
+            class="edit-button"
+            (click)="
+              editCourse(course)
+            "
+          >
+            Edit
+          </button>
+
+          <button
+            type="button"
+            class="delete-button"
+            (click)="
+              deleteCourse(course)
+            "
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </article>
+
+    }
+    @empty {
+
+      <div class="empty-state">
+        No courses found.
+      </div>
+
+    }
+
+  </div>
+
+
+  @if (showCourseForm) {
+
+    <div
+      class="modal-backdrop"
+      (click)="closeForm()"
+    >
+
+      <div
+        class="course-modal"
+        (click)="
+          $event.stopPropagation()
+        "
+      >
+
+        <div class="modal-header">
+
+          <h2>
+            @if (
+              editingCourseId !== null
+            ) {
+              Edit Course
+            }
+            @else {
+              Add Course
+            }
+          </h2>
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeForm()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <form
+          #form="ngForm"
+          (ngSubmit)="saveCourse()"
+        >
+
+          <div class="form-group">
+
+            <label for="title">
+              Course Title
+            </label>
+
+            <input
+              id="title"
+              name="title"
+              type="text"
+              required
+              [(ngModel)]="
+                courseForm.title
+              "
+            >
+
+          </div>
+
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="code">
+                Course Code
+              </label>
+
+              <input
+                id="code"
+                name="code"
+                type="text"
+                required
+                [(ngModel)]="
+                  courseForm.code
+                "
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="status">
+                Status
+              </label>
+
+              <select
+                id="status"
+                name="status"
+                [(ngModel)]="
+                  courseForm.status
+                "
+              >
+
+                <option value="Draft">
+                  Draft
+                </option>
+
+                <option value="Published">
+                  Published
+                </option>
+
+                <option value="Archived">
+                  Archived
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="instructor">
+              Instructor
+            </label>
+
+            <input
+              id="instructor"
+              name="instructor"
+              type="text"
+              required
+              [(ngModel)]="
+                courseForm.instructor
+              "
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="category">
+              Category
+            </label>
+
+            <input
+              id="category"
+              name="category"
+              type="text"
+              required
+              [(ngModel)]="
+                courseForm.category
+              "
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="students">
+              Student Count
+            </label>
+
+            <input
+              id="students"
+              name="students"
+              type="number"
+              min="0"
+              [(ngModel)]="
+                courseForm.students
+              "
+            >
+
+          </div>
+
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="closeForm()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="primary-button"
+              [disabled]="form.invalid"
+            >
+              @if (
+                editingCourseId !== null
+              ) {
+                Save Changes
+              }
+              @else {
+                Create Course
+              }
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

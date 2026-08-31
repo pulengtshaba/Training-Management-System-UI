@@ -1,0 +1,266 @@
+<section class="welcome">
+
+  <h1>
+    Welcome back, Administrator
+  </h1>
+
+  <p>
+    Here's what's happening with your LMS today.
+  </p>
+
+</section>
+
+
+<section class="stats-grid">
+
+  <div class="stat-card">
+
+    <div class="stat-icon">
+      👥
+    </div>
+
+    <div>
+      <span>Total Users</span>
+
+      <h2>{{ totalUsers() }}</h2>
+
+      <small>
+        +4 this month
+      </small>
+    </div>
+
+  </div>
+
+
+  <div class="stat-card">
+
+    <div class="stat-icon">
+      📚
+    </div>
+
+    <div>
+      <span>Courses</span>
+
+      <h2>{{ totalCourses() }}</h2>
+
+      <small>
+        +4 this month
+      </small>
+    </div>
+
+  </div>
+
+
+  <div class="stat-card">
+
+    <div class="stat-icon">
+      🎓
+    </div>
+
+    <div>
+      <span>Students</span>
+
+      <h2>{{ totalStudents() }}</h2>
+
+      <small>
+        +3 this month
+      </small>
+    </div>
+
+  </div>
+
+
+  <div class="stat-card">
+
+    <div class="stat-icon">
+      👨‍🏫
+    </div>
+
+    <div>
+      <span>Instructors</span>
+
+      <h2>{{ totalInstructors() }}</h2>
+
+      <small>
+        +1 this month
+      </small>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="dashboard-grid">
+
+  <div class="activity-card">
+
+  <div class="card-header">
+
+    <h2>
+      Recent Activity
+    </h2>
+
+    <span class="activity-count">
+      {{ activities().length }}
+      activities
+    </span>
+
+  </div>
+
+
+  <div class="activity-list">
+
+    @for (
+      activity of activities();
+      track activity.id
+    ) {
+
+      <div class="activity-item">
+
+        <div class="activity-icon">
+
+          {{
+            getActivityIcon(
+              activity.type
+            )
+          }}
+
+        </div>
+
+
+        <div class="activity-content">
+
+          <strong>
+            {{ activity.title }}
+          </strong>
+
+          <p>
+            {{ activity.description }}
+          </p>
+
+          <span>
+            {{
+              getRelativeTime(
+                activity.createdAt
+              )
+            }}
+          </span>
+
+        </div>
+
+      </div>
+
+    }
+    @empty {
+
+      <div class="empty-activity">
+
+        No recent activity.
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+  <div class="quick-actions">
+
+  <h2>
+    Quick Actions
+  </h2>
+
+
+  <button
+    type="button"
+    (click)="goToUsers()"
+  >
+
+    <span class="quick-icon">
+      👤
+    </span>
+
+    <span>
+      <strong>
+        Add User
+      </strong>
+
+      <small>
+        Manage LMS users
+      </small>
+    </span>
+
+  </button>
+
+
+  <button
+    type="button"
+    (click)="goToCourses()"
+  >
+
+    <span class="quick-icon">
+      📚
+    </span>
+
+    <span>
+      <strong>
+        Add Course
+      </strong>
+
+      <small>
+        Manage courses
+      </small>
+    </span>
+
+  </button>
+
+
+  <button
+    type="button"
+    (click)="goToStudents()"
+  >
+
+    <span class="quick-icon">
+      🎓
+    </span>
+
+    <span>
+      <strong>
+        Add Student
+      </strong>
+
+      <small>
+        Manage students
+      </small>
+    </span>
+
+  </button>
+
+
+  <button
+    type="button"
+    (click)="goToReports()"
+  >
+
+    <span class="quick-icon">
+      📊
+    </span>
+
+    <span>
+      <strong>
+        View Reports
+      </strong>
+
+      <small>
+        LMS analytics
+      </small>
+    </span>
+
+  </button>
+
+</div>
+
+</section>

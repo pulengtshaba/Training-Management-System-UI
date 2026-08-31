@@ -1,0 +1,254 @@
+<div class="reports-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>LMS Reports</h1>
+
+      <p>
+        Live statistics calculated from
+        users, courses and student enrolments.
+      </p>
+    </div>
+
+  </div>
+
+
+  <section class="summary-grid">
+
+    <article class="summary-card">
+
+      <span>
+        Total Users
+      </span>
+
+      <h2>
+        {{ totalUsers() }}
+      </h2>
+
+    </article>
+
+
+    <article class="summary-card">
+
+      <span>
+        Active Students
+      </span>
+
+      <h2>
+        {{ activeStudents() }}
+      </h2>
+
+    </article>
+
+
+    <article class="summary-card">
+
+      <span>
+        Published Courses
+      </span>
+
+      <h2>
+        {{ publishedCourses() }}
+      </h2>
+
+    </article>
+
+
+    <article class="summary-card">
+
+      <span>
+        Total Enrolments
+      </span>
+
+      <h2>
+        {{ totalEnrolments() }}
+      </h2>
+
+    </article>
+
+  </section>
+
+
+  <section class="reports-grid">
+
+    <article class="report-card">
+
+      <h2>
+        Users by Role
+      </h2>
+
+      <div class="metric-row">
+        <span>Administrators</span>
+
+        <strong>
+          {{ adminCount() }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Instructors</span>
+
+        <strong>
+          {{ instructorCount() }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Students</span>
+
+        <strong>
+          {{ studentUserCount() }}
+        </strong>
+      </div>
+
+    </article>
+
+
+    <article class="report-card">
+
+      <h2>
+        User Status
+      </h2>
+
+      <div class="metric-row">
+        <span>Active</span>
+
+        <strong>
+          {{ activeUsers() }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Inactive</span>
+
+        <strong>
+          {{ inactiveUsers() }}
+        </strong>
+      </div>
+
+    </article>
+
+
+    <article class="report-card">
+
+      <h2>
+        Course Status
+      </h2>
+
+      <div class="metric-row">
+        <span>Published</span>
+
+        <strong>
+          {{ publishedCourses() }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Draft</span>
+
+        <strong>
+          {{ draftCourses() }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Archived</span>
+
+        <strong>
+          {{ archivedCourses() }}
+        </strong>
+      </div>
+
+    </article>
+
+
+    <article class="report-card">
+
+      <h2>
+        Student Status
+      </h2>
+
+      <div class="metric-row">
+        <span>Active</span>
+
+        <strong>
+          {{ activeStudents() }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Inactive</span>
+
+        <strong>
+          {{ inactiveStudents() }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Suspended</span>
+
+        <strong>
+          {{ suspendedStudents() }}
+        </strong>
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <section class="insights-grid">
+
+    <article class="insight-card">
+
+      <span>
+        Average Enrolments
+      </span>
+
+      <h2>
+        {{ averageEnrolmentsPerStudent() }}
+      </h2>
+
+      <p>
+        courses per student
+      </p>
+
+    </article>
+
+
+    <article class="insight-card">
+
+      <span>
+        Most Popular Course
+      </span>
+
+      @if (mostPopularCourse()) {
+
+        <h2>
+          {{
+            mostPopularCourse()!.course.title
+          }}
+        </h2>
+
+        <p>
+          {{
+            mostPopularCourse()!.enrolmentCount
+          }}
+          enrolment(s)
+        </p>
+
+      }
+      @else {
+
+        <h2>
+          No data
+        </h2>
+
+      }
+
+    </article>
+
+  </section>
+
+</div>

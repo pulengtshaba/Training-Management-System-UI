@@ -1,0 +1,226 @@
+<div class="settings-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>
+        LMS Settings
+      </h1>
+
+      <p>
+        Configure general platform behaviour.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  @if (savedMessage) {
+
+    <div class="success-message">
+      {{ savedMessage }}
+    </div>
+
+  }
+
+
+  <form
+    #form="ngForm"
+    (ngSubmit)="saveSettings()"
+  >
+
+    <section class="settings-card">
+
+      <div class="section-header">
+
+        <h2>
+          General Settings
+        </h2>
+
+        <p>
+          Basic LMS information.
+        </p>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="platformName">
+          Platform Name
+        </label>
+
+        <input
+          id="platformName"
+          name="platformName"
+          type="text"
+          required
+          [(ngModel)]="
+            settingsForm.platformName
+          "
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="supportEmail">
+          Support Email
+        </label>
+
+        <input
+          id="supportEmail"
+          name="supportEmail"
+          type="email"
+          required
+          email
+          [(ngModel)]="
+            settingsForm.supportEmail
+          "
+        >
+
+      </div>
+
+    </section>
+
+
+    <section class="settings-card">
+
+      <div class="section-header">
+
+        <h2>
+          Registration
+        </h2>
+
+        <p>
+          Configure student account behaviour.
+        </p>
+
+      </div>
+
+
+      <label class="toggle-row">
+
+        <div>
+
+          <strong>
+            Enable Registration
+          </strong>
+
+          <span>
+            Allow new users to register
+            through the registration page.
+          </span>
+
+        </div>
+
+        <input
+          type="checkbox"
+          name="registrationEnabled"
+          [(ngModel)]="
+            settingsForm.registrationEnabled
+          "
+        >
+
+      </label>
+
+
+      <div class="form-group">
+
+        <label for="defaultStudentStatus">
+          Default Student Status
+        </label>
+
+        <select
+          id="defaultStudentStatus"
+          name="defaultStudentStatus"
+          [(ngModel)]="
+            settingsForm.defaultStudentStatus
+          "
+        >
+
+          <option value="Active">
+            Active
+          </option>
+
+          <option value="Inactive">
+            Inactive
+          </option>
+
+        </select>
+
+      </div>
+
+    </section>
+
+
+    <section class="settings-card">
+
+      <div class="section-header">
+
+        <h2>
+          Maintenance
+        </h2>
+
+        <p>
+          Temporarily restrict normal
+          LMS usage.
+        </p>
+
+      </div>
+
+
+      <label class="toggle-row">
+
+        <div>
+
+          <strong>
+            Maintenance Mode
+          </strong>
+
+          <span>
+            Put the LMS into maintenance
+            mode for regular users.
+          </span>
+
+        </div>
+
+        <input
+          type="checkbox"
+          name="maintenanceMode"
+          [(ngModel)]="
+            settingsForm.maintenanceMode
+          "
+        >
+
+      </label>
+
+    </section>
+
+
+    <div class="settings-actions">
+
+      <button
+        type="button"
+        class="reset-button"
+        (click)="resetSettings()"
+      >
+        Reset Defaults
+      </button>
+
+      <button
+        type="submit"
+        class="primary-button"
+        [disabled]="form.invalid"
+      >
+        Save Settings
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

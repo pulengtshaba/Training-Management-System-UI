@@ -1,0 +1,431 @@
+<div class="students-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>
+        Student Management
+      </h1>
+
+      <p>
+        Manage student profiles
+        and course enrolments.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="primary-button"
+      (click)="openAddStudent()"
+    >
+      + Add Student
+    </button>
+
+  </div>
+
+
+  <div class="toolbar">
+
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search students..."
+      [ngModel]="searchTerm()"
+      (ngModelChange)="
+        searchTerm.set($event)
+      "
+    >
+
+    <span>
+      {{ filteredStudents().length }}
+      student(s)
+    </span>
+
+  </div>
+
+
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Student</th>
+          <th>Student No.</th>
+          <th>Status</th>
+          <th>Courses</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        @for (
+          student of filteredStudents();
+          track student.id
+        ) {
+
+          <tr>
+
+            <td>
+
+              <div class="student-cell">
+
+                <div class="avatar">
+
+                  {{ student.firstName.charAt(0) }}
+                  {{ student.lastName.charAt(0) }}
+
+                </div>
+
+                <div>
+
+                  <strong>
+                    {{ student.firstName }}
+                    {{ student.lastName }}
+                  </strong>
+
+                  <span>
+                    {{ student.email }}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <td>
+              {{ student.studentNumber }}
+            </td>
+
+
+            <td>
+
+              <span
+                class="status-badge"
+                [class.active]="
+                  student.status === 'Active'
+                "
+                [class.inactive]="
+                  student.status === 'Inactive'
+                "
+                [class.suspended]="
+                  student.status === 'Suspended'
+                "
+              >
+                {{ student.status }}
+              </span>
+
+            </td>
+
+
+            <td class="courses-cell">
+              {{ getCourseTitles(student) }}
+            </td>
+
+
+            <td>
+
+              <div class="actions">
+
+                <button
+                  type="button"
+                  class="edit-button"
+                  (click)="
+                    editStudent(student)
+                  "
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="
+                    deleteStudent(student)
+                  "
+                >
+                  Delete
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        }
+        @empty {
+
+          <tr>
+
+            <td
+              colspan="5"
+              class="empty-state"
+            >
+              No students found.
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  @if (showStudentForm) {
+
+    <div
+      class="modal-backdrop"
+      (click)="closeForm()"
+    >
+
+      <div
+        class="student-modal"
+        (click)="
+          $event.stopPropagation()
+        "
+      >
+
+        <div class="modal-header">
+
+          <h2>
+
+            @if (
+              editingStudentId !== null
+            ) {
+              Edit Student
+            }
+            @else {
+              Add Student
+            }
+
+          </h2>
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeForm()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <form
+          #form="ngForm"
+          (ngSubmit)="saveStudent()"
+        >
+
+          <div class="form-group">
+
+            <label for="studentNumber">
+              Student Number
+            </label>
+
+            <input
+              id="studentNumber"
+              name="studentNumber"
+              type="text"
+              required
+              [(ngModel)]="
+                studentForm.studentNumber
+              "
+            >
+
+          </div>
+
+
+          <div class="form-row">
+
+            <div class="form-group">
+
+              <label for="firstName">
+                First Name
+              </label>
+
+              <input
+                id="firstName"
+                name="firstName"
+                type="text"
+                required
+                [(ngModel)]="
+                  studentForm.firstName
+                "
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="lastName">
+                Last Name
+              </label>
+
+              <input
+                id="lastName"
+                name="lastName"
+                type="text"
+                required
+                [(ngModel)]="
+                  studentForm.lastName
+                "
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="email">
+              Email
+            </label>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              email
+              [(ngModel)]="
+                studentForm.email
+              "
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="status">
+              Status
+            </label>
+
+            <select
+              id="status"
+              name="status"
+              [(ngModel)]="
+                studentForm.status
+              "
+            >
+
+              <option value="Active">
+                Active
+              </option>
+
+              <option value="Inactive">
+                Inactive
+              </option>
+
+              <option value="Suspended">
+                Suspended
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Course Enrolments
+            </label>
+
+            <div class="course-options">
+
+              @for (
+                course of courses();
+                track course.id
+              ) {
+
+                <label
+                  class="course-option"
+                >
+
+                  <input
+                    type="checkbox"
+                    [checked]="
+                      isCourseSelected(
+                        course.id
+                      )
+                    "
+                    (change)="
+                      toggleCourse(
+                        course.id
+                      )
+                    "
+                  >
+
+                  <span>
+
+                    <strong>
+                      {{ course.title }}
+                    </strong>
+
+                    <small>
+                      {{ course.code }}
+                    </small>
+
+                  </span>
+
+                </label>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="closeForm()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="primary-button"
+              [disabled]="form.invalid"
+            >
+
+              @if (
+                editingStudentId !== null
+              ) {
+                Save Changes
+              }
+              @else {
+                Create Student
+              }
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

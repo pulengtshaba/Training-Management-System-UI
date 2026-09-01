@@ -286,7 +286,7 @@ Potential next steps include:
 ![LMS login](./demos/login.png)
 ![LMS register](./demos/register.png)
 ![LMS Dashboard](./demos/dashboard.png)
-![LMS users](./demos/users.png)
+![LMS users](./demos/Users.png)
 ![LMS Dashboard](./demos/students.png)
 ![LMS Dashboard](./demos/courses.png)
 ![LMS Dashboard](./demos/report.png)

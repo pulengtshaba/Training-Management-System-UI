@@ -1,0 +1,294 @@
+<div class="register-page">
+
+  <div class="register-card">
+
+    <div class="brand">
+      <h1>LMS</h1>
+
+      <p>
+        Learning Management System
+      </p>
+    </div>
+
+    <h2>Create Account</h2>
+
+    <p class="subtitle">
+      Enter your information to create an account.
+    </p>
+
+
+    <form
+      [formGroup]="registerForm"
+      (ngSubmit)="register()"
+    >
+
+      <!-- First Name -->
+
+      <div class="form-group">
+
+        <label for="firstName">
+          First Name
+        </label>
+
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          placeholder="Enter your first name"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            registerForm.get('firstName')?.touched &&
+            registerForm.get('firstName')?.invalid
+          "
+        >
+
+          <span
+            *ngIf="
+              registerForm
+                .get('firstName')
+                ?.errors?.['required']
+            "
+          >
+            First name is required.
+          </span>
+
+          <span
+            *ngIf="
+              registerForm
+                .get('firstName')
+                ?.errors?.['minlength']
+            "
+          >
+            First name must contain at least
+            2 characters.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Last Name -->
+
+      <div class="form-group">
+
+        <label for="lastName">
+          Last Name
+        </label>
+
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          placeholder="Enter your last name"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            registerForm.get('lastName')?.touched &&
+            registerForm.get('lastName')?.invalid
+          "
+        >
+
+          <span
+            *ngIf="
+              registerForm
+                .get('lastName')
+                ?.errors?.['required']
+            "
+          >
+            Last name is required.
+          </span>
+
+          <span
+            *ngIf="
+              registerForm
+                .get('lastName')
+                ?.errors?.['minlength']
+            "
+          >
+            Last name must contain at least
+            2 characters.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Email -->
+
+      <div class="form-group">
+
+        <label for="email">
+          Email Address
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="name@example.com"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            registerForm.get('email')?.touched &&
+            registerForm.get('email')?.invalid
+          "
+        >
+
+          <span
+            *ngIf="
+              registerForm
+                .get('email')
+                ?.errors?.['required']
+            "
+          >
+            Email is required.
+          </span>
+
+          <span
+            *ngIf="
+              registerForm
+                .get('email')
+                ?.errors?.['email']
+            "
+          >
+            Enter a valid email address.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Password -->
+
+      <div class="form-group">
+
+        <label for="password">
+          Password
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Create a password"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            registerForm.get('password')?.touched &&
+            registerForm.get('password')?.invalid
+          "
+        >
+
+          <span
+            *ngIf="
+              registerForm
+                .get('password')
+                ?.errors?.['required']
+            "
+          >
+            Password is required.
+          </span>
+
+          <span
+            *ngIf="
+              registerForm
+                .get('password')
+                ?.errors?.['minlength']
+            "
+          >
+            Password must contain at least
+            6 characters.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Confirm Password -->
+
+      <div class="form-group">
+
+        <label for="confirmPassword">
+          Confirm Password
+        </label>
+
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+        >
+
+        <div
+          class="validation-error"
+          *ngIf="
+            registerForm
+              .get('confirmPassword')
+              ?.touched
+          "
+        >
+
+          <span
+            *ngIf="
+              registerForm
+                .get('confirmPassword')
+                ?.errors?.['required']
+            "
+          >
+            Please confirm your password.
+          </span>
+
+          <span
+            *ngIf="
+              !registerForm
+                .get('confirmPassword')
+                ?.errors?.['required']
+              &&
+              registerForm
+                .errors?.['passwordMismatch']
+            "
+          >
+            Passwords do not match.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <button
+        type="submit"
+        [disabled]="registerForm.invalid"
+      >
+        Create Account
+      </button>
+
+    </form>
+
+
+    <p class="login-link">
+
+      Already have an account?
+
+      <a routerLink="/login">
+        Sign In
+      </a>
+
+    </p>
+
+  </div>
+
+</div>
